@@ -111,7 +111,7 @@ Trước khi đặt máy ở một trạm thật:
 
 Chương trình chưa biết xe chạy chiều nào ở trạm, nên chưa thể nói người dùng cần sang bên kia đường. Nó chỉ gợi ý chuyển tuyến khi dữ liệu có điểm dừng chung.
 
-## 7.3. Kết quả thực nghiệm và khảo sát người dùng
+## Kết quả thực nghiệm và khảo sát người dùng
 
 Để chứng minh tính hiệu quả, đề tài đã tiến hành khảo sát thực tế với 20 người cao tuổi (từ 60 - 80 tuổi) tại khu vực bến xe.
 
