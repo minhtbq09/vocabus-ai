@@ -110,7 +110,7 @@ Before installing the device at a real stop:
 
 The program does not know which direction a bus is traveling at a stop, so it cannot tell the user to cross to the other side of the road. It only suggests route transfers when the data contains a shared stop.
 
-## 7.3. Experimental Results and User Survey
+## Experimental Results and User Survey
 
 To demonstrate effectiveness, the project conducted a real-world survey with 20 older adults (60–80 years old) at a bus terminal.
 
