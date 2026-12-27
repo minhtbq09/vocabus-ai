@@ -1,0 +1,655 @@
+{
+ "_about": {
+  "status": "DỮ LIỆU MẪU - KHÔNG DÙNG ĐỂ HƯỚNG DẪN HÀNH KHÁCH THẬT",
+  "collected_on": "2026-12-27",
+  "description": "5 tuyến xe buýt Hà Nội, tổng hợp từ các trang web công khai ghi ở mục sources của từng tuyến. Không phải dữ liệu chính thức của Transerco hay TRAMOC. Địa điểm loại street là tên phố xe đi qua, không phải điểm dừng."
+ },
+ "places": [
+  {
+   "id": "ben-xe-giap-bat",
+   "name": "Bến xe Giáp Bát",
+   "type": "stop",
+   "aliases": [
+    "Giáp Bát",
+    "bx Giáp Bát"
+   ]
+  },
+  {
+   "id": "tan-lap",
+   "name": "Tân Lập",
+   "type": "stop",
+   "aliases": [
+    "xã Tân Lập"
+   ]
+  },
+  {
+   "id": "ben-xe-my-dinh",
+   "name": "Bến xe Mỹ Đình",
+   "type": "stop",
+   "aliases": [
+    "Mỹ Đình",
+    "bx Mỹ Đình"
+   ]
+  },
+  {
+   "id": "khu-do-thi-gamuda",
+   "name": "Khu đô thị Gamuda",
+   "type": "stop",
+   "aliases": [
+    "Gamuda",
+    "kđt Gamuda"
+   ]
+  },
+  {
+   "id": "khu-do-thi-phap-van-tu-hiep",
+   "name": "Khu đô thị Pháp Vân Tứ Hiệp",
+   "type": "stop",
+   "aliases": [
+    "Pháp Vân Tứ Hiệp",
+    "Pháp Vân",
+    "Tứ Hiệp",
+    "kđt Tứ Hiệp"
+   ]
+  },
+  {
+   "id": "cong-vien-nuoc-ho-tay",
+   "name": "Công viên nước Hồ Tây",
+   "type": "stop",
+   "aliases": [
+    "công viên Hồ Tây"
+   ]
+  },
+  {
+   "id": "cong-vien-nghia-do",
+   "name": "Công viên Nghĩa Đô",
+   "type": "stop",
+   "aliases": [
+    "Nghĩa Đô"
+   ]
+  },
+  {
+   "id": "khu-do-thi-thanh-ha",
+   "name": "Khu đô thị Thanh Hà",
+   "type": "stop",
+   "aliases": [
+    "Thanh Hà",
+    "kđt Thanh Hà"
+   ]
+  },
+  {
+   "id": "tan-xuan",
+   "name": "Tân Xuân",
+   "type": "stop",
+   "aliases": []
+  },
+  {
+   "id": "mai-dong",
+   "name": "Mai Động",
+   "type": "stop",
+   "aliases": []
+  },
+  {
+   "id": "benh-vien-mat-trung-uong",
+   "name": "Bệnh viện Mắt Trung ương",
+   "type": "landmark",
+   "aliases": [
+    "viện Mắt",
+    "bệnh viện Mắt"
+   ]
+  },
+  {
+   "id": "duong-giai-phong",
+   "name": "đường Giải Phóng",
+   "type": "street",
+   "aliases": [
+    "Giải Phóng",
+    "phố Giải Phóng"
+   ]
+  },
+  {
+   "id": "duong-kim-dong",
+   "name": "đường Kim Đồng",
+   "type": "street",
+   "aliases": [
+    "Kim Đồng",
+    "phố Kim Đồng"
+   ]
+  },
+  {
+   "id": "duong-nguyen-huu-tho",
+   "name": "đường Nguyễn Hữu Thọ",
+   "type": "street",
+   "aliases": [
+    "Nguyễn Hữu Thọ",
+    "phố Nguyễn Hữu Thọ"
+   ]
+  },
+  {
+   "id": "duong-nghiem-xuan-yem",
+   "name": "đường Nghiêm Xuân Yêm",
+   "type": "street",
+   "aliases": [
+    "Nghiêm Xuân Yêm",
+    "phố Nghiêm Xuân Yêm"
+   ]
+  },
+  {
+   "id": "duong-nguyen-xien",
+   "name": "đường Nguyễn Xiển",
+   "type": "street",
+   "aliases": [
+    "Nguyễn Xiển",
+    "phố Nguyễn Xiển"
+   ]
+  },
+  {
+   "id": "duong-nguyen-trai",
+   "name": "đường Nguyễn Trãi",
+   "type": "street",
+   "aliases": [
+    "Nguyễn Trãi",
+    "phố Nguyễn Trãi"
+   ]
+  },
+  {
+   "id": "duong-nguyen-tuan",
+   "name": "đường Nguyễn Tuân",
+   "type": "street",
+   "aliases": [
+    "Nguyễn Tuân",
+    "phố Nguyễn Tuân"
+   ]
+  },
+  {
+   "id": "duong-hoang-minh-giam",
+   "name": "đường Hoàng Minh Giám",
+   "type": "street",
+   "aliases": [
+    "Hoàng Minh Giám",
+    "phố Hoàng Minh Giám"
+   ]
+  },
+  {
+   "id": "duong-nguyen-chanh",
+   "name": "đường Nguyễn Chánh",
+   "type": "street",
+   "aliases": [
+    "Nguyễn Chánh",
+    "phố Nguyễn Chánh"
+   ]
+  },
+  {
+   "id": "duong-duong-dinh-nghe",
+   "name": "đường Dương Đình Nghệ",
+   "type": "street",
+   "aliases": [
+    "Dương Đình Nghệ",
+    "phố Dương Đình Nghệ"
+   ]
+  },
+  {
+   "id": "duong-pham-hung",
+   "name": "đường Phạm Hùng",
+   "type": "street",
+   "aliases": [
+    "Phạm Hùng",
+    "phố Phạm Hùng"
+   ]
+  },
+  {
+   "id": "duong-ho-tung-mau",
+   "name": "đường Hồ Tùng Mậu",
+   "type": "street",
+   "aliases": [
+    "Hồ Tùng Mậu",
+    "phố Hồ Tùng Mậu"
+   ]
+  },
+  {
+   "id": "duong-cau-dien",
+   "name": "đường Cầu Diễn",
+   "type": "street",
+   "aliases": [
+    "Cầu Diễn",
+    "phố Cầu Diễn"
+   ]
+  },
+  {
+   "id": "duong-nguyen-tam-trinh",
+   "name": "đường Nguyễn Tam Trinh",
+   "type": "street",
+   "aliases": [
+    "Nguyễn Tam Trinh",
+    "phố Nguyễn Tam Trinh"
+   ]
+  },
+  {
+   "id": "duong-kim-nguu",
+   "name": "đường Kim Ngưu",
+   "type": "street",
+   "aliases": [
+    "Kim Ngưu",
+    "phố Kim Ngưu"
+   ]
+  },
+  {
+   "id": "duong-lo-duc",
+   "name": "đường Lò Đúc",
+   "type": "street",
+   "aliases": [
+    "Lò Đúc",
+    "phố Lò Đúc"
+   ]
+  },
+  {
+   "id": "duong-tran-xuan-soan",
+   "name": "đường Trần Xuân Soạn",
+   "type": "street",
+   "aliases": [
+    "Trần Xuân Soạn",
+    "phố Trần Xuân Soạn"
+   ]
+  },
+  {
+   "id": "duong-tran-nhan-tong",
+   "name": "đường Trần Nhân Tông",
+   "type": "street",
+   "aliases": [
+    "Trần Nhân Tông",
+    "phố Trần Nhân Tông"
+   ]
+  },
+  {
+   "id": "duong-le-duan",
+   "name": "đường Lê Duẩn",
+   "type": "street",
+   "aliases": [
+    "Lê Duẩn",
+    "phố Lê Duẩn"
+   ]
+  },
+  {
+   "id": "duong-kham-thien",
+   "name": "đường Khâm Thiên",
+   "type": "street",
+   "aliases": [
+    "Khâm Thiên",
+    "phố Khâm Thiên"
+   ]
+  },
+  {
+   "id": "duong-hoang-cau",
+   "name": "đường Hoàng Cầu",
+   "type": "street",
+   "aliases": [
+    "Hoàng Cầu",
+    "phố Hoàng Cầu"
+   ]
+  },
+  {
+   "id": "duong-thai-ha",
+   "name": "đường Thái Hà",
+   "type": "street",
+   "aliases": [
+    "Thái Hà",
+    "phố Thái Hà"
+   ]
+  },
+  {
+   "id": "duong-lang-ha",
+   "name": "đường Láng Hạ",
+   "type": "street",
+   "aliases": [
+    "Láng Hạ",
+    "phố Láng Hạ"
+   ]
+  },
+  {
+   "id": "duong-le-van-luong",
+   "name": "đường Lê Văn Lương",
+   "type": "street",
+   "aliases": [
+    "Lê Văn Lương",
+    "phố Lê Văn Lương"
+   ]
+  },
+  {
+   "id": "duong-pham-van-dong",
+   "name": "đường Phạm Văn Đồng",
+   "type": "street",
+   "aliases": [
+    "Phạm Văn Đồng",
+    "phố Phạm Văn Đồng"
+   ]
+  },
+  {
+   "id": "duong-hoang-quoc-viet",
+   "name": "đường Hoàng Quốc Việt",
+   "type": "street",
+   "aliases": [
+    "Hoàng Quốc Việt",
+    "phố Hoàng Quốc Việt"
+   ]
+  },
+  {
+   "id": "duong-nguyen-van-huyen",
+   "name": "đường Nguyễn Văn Huyên",
+   "type": "street",
+   "aliases": [
+    "Nguyễn Văn Huyên",
+    "phố Nguyễn Văn Huyên"
+   ]
+  },
+  {
+   "id": "duong-nguyen-khanh-toan",
+   "name": "đường Nguyễn Khánh Toàn",
+   "type": "street",
+   "aliases": [
+    "Nguyễn Khánh Toàn",
+    "phố Nguyễn Khánh Toàn"
+   ]
+  },
+  {
+   "id": "duong-cau-giay",
+   "name": "đường Cầu Giấy",
+   "type": "street",
+   "aliases": [
+    "Cầu Giấy",
+    "phố Cầu Giấy"
+   ]
+  },
+  {
+   "id": "duong-kim-ma",
+   "name": "đường Kim Mã",
+   "type": "street",
+   "aliases": [
+    "Kim Mã",
+    "phố Kim Mã"
+   ]
+  },
+  {
+   "id": "duong-nguyen-thai-hoc",
+   "name": "đường Nguyễn Thái Học",
+   "type": "street",
+   "aliases": [
+    "Nguyễn Thái Học",
+    "phố Nguyễn Thái Học"
+   ]
+  },
+  {
+   "id": "duong-ba-trieu",
+   "name": "đường Bà Triệu",
+   "type": "street",
+   "aliases": [
+    "Bà Triệu",
+    "phố Bà Triệu"
+   ]
+  },
+  {
+   "id": "duong-le-dai-hanh",
+   "name": "đường Lê Đại Hành",
+   "type": "street",
+   "aliases": [
+    "Lê Đại Hành",
+    "phố Lê Đại Hành"
+   ]
+  },
+  {
+   "id": "duong-bach-mai",
+   "name": "đường Bạch Mai",
+   "type": "street",
+   "aliases": [
+    "Bạch Mai",
+    "phố Bạch Mai"
+   ]
+  },
+  {
+   "id": "duong-minh-khai",
+   "name": "đường Minh Khai",
+   "type": "street",
+   "aliases": [
+    "Minh Khai",
+    "phố Minh Khai"
+   ]
+  },
+  {
+   "id": "duong-ngoc-hoi",
+   "name": "đường Ngọc Hồi",
+   "type": "street",
+   "aliases": [
+    "Ngọc Hồi",
+    "phố Ngọc Hồi"
+   ]
+  },
+  {
+   "id": "duong-hoang-dao-thuy",
+   "name": "đường Hoàng Đạo Thúy",
+   "type": "street",
+   "aliases": [
+    "Hoàng Đạo Thúy",
+    "phố Hoàng Đạo Thúy"
+   ]
+  },
+  {
+   "id": "duong-tran-duy-hung",
+   "name": "đường Trần Duy Hưng",
+   "type": "street",
+   "aliases": [
+    "Trần Duy Hưng",
+    "phố Trần Duy Hưng"
+   ]
+  },
+  {
+   "id": "duong-tran-dang-ninh",
+   "name": "đường Trần Đăng Ninh",
+   "type": "street",
+   "aliases": [
+    "Trần Đăng Ninh",
+    "phố Trần Đăng Ninh"
+   ]
+  },
+  {
+   "id": "duong-thanh-thai",
+   "name": "đường Thành Thái",
+   "type": "street",
+   "aliases": [
+    "Thành Thái",
+    "phố Thành Thái"
+   ]
+  },
+  {
+   "id": "duong-trung-kinh",
+   "name": "đường Trung Kính",
+   "type": "street",
+   "aliases": [
+    "Trung Kính",
+    "phố Trung Kính"
+   ]
+  },
+  {
+   "id": "duong-mac-thai-to",
+   "name": "đường Mạc Thái Tổ",
+   "type": "street",
+   "aliases": [
+    "Mạc Thái Tổ",
+    "phố Mạc Thái Tổ"
+   ]
+  },
+  {
+   "id": "duong-to-huu",
+   "name": "đường Tố Hữu",
+   "type": "street",
+   "aliases": [
+    "Tố Hữu",
+    "phố Tố Hữu"
+   ]
+  },
+  {
+   "id": "duong-mo-lao",
+   "name": "đường Mỗ Lao",
+   "type": "street",
+   "aliases": [
+    "Mỗ Lao",
+    "phố Mỗ Lao"
+   ]
+  },
+  {
+   "id": "duong-nguyen-van-loc",
+   "name": "đường Nguyễn Văn Lộc",
+   "type": "street",
+   "aliases": [
+    "Nguyễn Văn Lộc",
+    "phố Nguyễn Văn Lộc"
+   ]
+  },
+  {
+   "id": "duong-to-hieu",
+   "name": "đường Tô Hiệu",
+   "type": "street",
+   "aliases": [
+    "Tô Hiệu",
+    "phố Tô Hiệu"
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "number": "29",
+   "name": "Bến xe Giáp Bát - Tân Lập",
+   "places": [
+    "ben-xe-giap-bat",
+    "tan-lap",
+    "duong-giai-phong",
+    "duong-kim-dong",
+    "duong-nguyen-huu-tho",
+    "duong-nghiem-xuan-yem",
+    "duong-nguyen-xien",
+    "duong-nguyen-trai",
+    "duong-nguyen-tuan",
+    "duong-hoang-minh-giam",
+    "duong-nguyen-chanh",
+    "duong-duong-dinh-nghe",
+    "duong-pham-hung",
+    "duong-ho-tung-mau",
+    "duong-cau-dien"
+   ],
+   "sources": [
+    "https://blog.vexere.com/xe-buyt-ha-noi/",
+    "https://dulichlive.com/ha-noi/cac-tuyen-xe-buyt-ha-noi-lo-trinh-gia-ve.html",
+    "https://dulich9.com/lo-trinh-cac-tuyen-xe-buyt-tai-ha-noi-gia-ve-gio-chay.html",
+    "https://en.wikipedia.org/wiki/Buses_in_Hanoi"
+   ],
+   "note": "Tên phố lấy theo chiều đi."
+  },
+  {
+   "number": "30",
+   "name": "Khu đô thị Gamuda - Bến xe Mỹ Đình",
+   "places": [
+    "khu-do-thi-gamuda",
+    "ben-xe-my-dinh",
+    "duong-nguyen-tam-trinh",
+    "duong-kim-nguu",
+    "duong-lo-duc",
+    "duong-tran-xuan-soan",
+    "duong-tran-nhan-tong",
+    "duong-le-duan",
+    "duong-kham-thien",
+    "duong-hoang-cau",
+    "duong-thai-ha",
+    "duong-lang-ha",
+    "duong-le-van-luong",
+    "duong-hoang-minh-giam",
+    "duong-nguyen-chanh",
+    "duong-duong-dinh-nghe",
+    "duong-pham-hung"
+   ],
+   "sources": [
+    "https://dulich9.com/lo-trinh-cac-tuyen-xe-buyt-tai-ha-noi-gia-ve-gio-chay.html",
+    "https://blog.vexere.com/xe-buyt-ha-noi/",
+    "https://en.wikipedia.org/wiki/Buses_in_Hanoi"
+   ],
+   "note": "Tên phố lấy theo chiều đi. Cuối tuần có thể không qua phố đi bộ Trần Nhân Tông (theo Wikipedia)."
+  },
+  {
+   "number": "38",
+   "name": "Tân Xuân - Mai Động",
+   "places": [
+    "tan-xuan",
+    "mai-dong",
+    "duong-pham-van-dong",
+    "duong-hoang-quoc-viet",
+    "duong-nguyen-van-huyen",
+    "duong-nguyen-khanh-toan",
+    "duong-cau-giay",
+    "duong-kim-ma",
+    "duong-nguyen-thai-hoc",
+    "duong-le-duan",
+    "duong-ba-trieu",
+    "duong-le-dai-hanh",
+    "duong-bach-mai",
+    "duong-minh-khai",
+    "duong-nguyen-tam-trinh",
+    "benh-vien-mat-trung-uong"
+   ],
+   "sources": [
+    "https://blog.vexere.com/xe-buyt-ha-noi/",
+    "https://dulich9.com/lo-trinh-cac-tuyen-xe-buyt-tai-ha-noi-gia-ve-gio-chay.html",
+    "https://en.wikipedia.org/wiki/Buses_in_Hanoi",
+    "https://nhathuoclongchau.com.vn/bai-viet/gioi-thieu-tong-quan-ve-benh-vien-mat-trung-uong.html"
+   ],
+   "note": "Các trang ghi đầu bến khác nhau (Nam Thăng Long hoặc Tân Xuân); ở đây theo Wikipedia. Bệnh viện Mắt được gắn vào tuyến vì ở số 85 Bà Triệu, chưa kiểm tra điểm dừng gần nhất."
+  },
+  {
+   "number": "60A",
+   "name": "Khu đô thị Pháp Vân Tứ Hiệp - Công viên nước Hồ Tây",
+   "places": [
+    "khu-do-thi-phap-van-tu-hiep",
+    "cong-vien-nuoc-ho-tay",
+    "duong-ngoc-hoi",
+    "duong-giai-phong",
+    "duong-nguyen-huu-tho",
+    "duong-nghiem-xuan-yem",
+    "duong-nguyen-xien",
+    "duong-nguyen-trai",
+    "duong-nguyen-tuan",
+    "duong-le-van-luong",
+    "duong-hoang-dao-thuy",
+    "duong-tran-duy-hung",
+    "duong-pham-hung"
+   ],
+   "sources": [
+    "https://dulichlive.com/ha-noi/cac-tuyen-xe-buyt-ha-noi-lo-trinh-gia-ve.html",
+    "https://en.wikipedia.org/wiki/Buses_in_Hanoi"
+   ],
+   "note": "Trang nguồn còn ghi bến cuối cũ (Nam Thăng Long), nên các phố sau Phạm Hùng không được đưa vào."
+  },
+  {
+   "number": "85",
+   "name": "Công viên Nghĩa Đô - Khu đô thị Thanh Hà",
+   "places": [
+    "cong-vien-nghia-do",
+    "khu-do-thi-thanh-ha",
+    "duong-nguyen-van-huyen",
+    "duong-nguyen-khanh-toan",
+    "duong-tran-dang-ninh",
+    "duong-cau-giay",
+    "duong-thanh-thai",
+    "duong-duong-dinh-nghe",
+    "duong-trung-kinh",
+    "duong-mac-thai-to",
+    "duong-nguyen-chanh",
+    "duong-hoang-minh-giam",
+    "duong-le-van-luong",
+    "duong-to-huu",
+    "duong-mo-lao",
+    "duong-nguyen-van-loc",
+    "duong-to-hieu"
+   ],
+   "sources": [
+    "https://dulichlive.com/ha-noi/cac-tuyen-xe-buyt-ha-noi-lo-trinh-gia-ve.html",
+    "https://en.wikipedia.org/wiki/Buses_in_Hanoi"
+   ],
+   "note": "Trang nguồn còn ghi bến cuối cũ (Khu đô thị Văn Phú), nên đoạn từ Văn Phú đến Thanh Hà chưa có tên phố."
+  }
+ ]
+}
