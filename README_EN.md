@@ -21,7 +21,7 @@ A server is needed because the ESP32 is too limited to recognize Vietnamese on i
 4. The server removes filler words ("cháu ơi", "cho bà hỏi"), finds the destination name, and searches for routes.
 5. The server uses Google Text-to-Speech (TTS) to read the response and sends it back. The ESP32 plays the audio, displays a smiling face with the bus numbers, and goes back to sleep.
 
-If the network is unavailable, the device displays a sad face and plays a pre-saved instruction. If the response is unclear, the device asks the user to repeat and listens once more.
+If the network is unavailable, the device displays a sad face and plays a pre-saved instruction. If the speech is unclear, the device asks the user to repeat and listens once more.
 
 | File | Purpose |
 |---|---|
@@ -97,7 +97,7 @@ Use the pin mappings shown in appendix page 15 of the project report, except whe
 2. In `firmware/include`, copy `secrets.example.h` to `secrets.h`. Enter the Wi-Fi name and password (2.4 GHz), server address, and a `DEVICE_TOKEN` that matches the one in `.env`.
    - When testing at home, the server address is the computer's IP address, for example `http://192.168.1.10:8000`. Find it with `ipconfig` on Windows or `ifconfig` on macOS. The computer and device must use the same Wi-Fi network, and the firewall must allow port 8000.
 3. Connect the ESP32-S3 to the computer (use the port labeled **UART** if the board has two ports). In PlatformIO, run **Upload**, then **Upload Filesystem Image** to flash the two pre-saved speech files. If the second step is skipped, the device plays two low tones instead.
-4. Open **Serial Monitor** and press the button on the device. Check the "noise floor" value and adjust `NOISE_GATE_RMS` in `config.h` for the installation location.
+4. Open **Serial Monitor** and press the button on the device. Check the "on nen" (background noise) value and adjust `NOISE_GATE_RMS` in `config.h` for the installation location.
 
 ## Route Data
 
@@ -126,12 +126,12 @@ To demonstrate effectiveness, the project conducted a real-world survey with 20 
 
 | Evaluation criterion | Average score | Real user feedback |
 |---|---|---|
-| Ease of use | 4.8 / 5.0 | "Just speak and the machine gives a response; no need to press buttons or wait on a phone." |
-| Interface friendliness | 4.9 / 5.0 | "The smiling face on the screen is cute, and the voice is easy to hear." |
+| Ease of use | 4.8 / 5.0 | "You just speak and the machine answers. There is no need to press buttons with tiny text on a phone. Very convenient." |
+| Interface friendliness | 4.9 / 5.0 | "The smiling face on the screen is cute, and the voice is loud and clear, like a real person." |
 
 **Experimental conclusion:** The data shows that the device fully meets practical user needs.
 
-In noisy environments, the system takes about 1 second to filter audio and reports its lowest accuracy at 80%.
+In noisy environments, the system takes about 1 second longer to filter out noise but still maintains fairly good accuracy (80%).
 
 Run the tests again in the `server` directory:
 
