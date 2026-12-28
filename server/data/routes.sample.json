@@ -98,6 +98,14 @@
    ]
   },
   {
+   "id": "benh-vien-bach-mai",
+   "name": "Bệnh viện Bạch Mai",
+   "type": "landmark",
+   "aliases": [
+    "viện Bạch Mai"
+   ]
+  },
+  {
    "id": "duong-giai-phong",
    "name": "đường Giải Phóng",
    "type": "street",
