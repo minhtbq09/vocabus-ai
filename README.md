@@ -127,12 +127,12 @@ Chương trình chưa biết xe chạy chiều nào ở trạm, nên chưa thể
 
 | Tiêu chí đánh giá | Điểm trung bình | Đánh giá thực tế từ người dùng |
 |---|---|---|
-| Mức độ dễ sử dụng | 4.8 / 5.0 | "Chỉ cần nói là máy ra lời, không phải bấm nút chờ trớn trện thoại." |
-| Sự thân thiện của giao diện | 4.9 / 5.0 | "Màn hình có mặt cười dễ thương, tiếng nói cũng dễ nghe." |
+| Mức độ dễ sử dụng | 4.8 / 5.0 | "Chỉ cần nói là máy trả lời, không phải bấm nút chữ nhỏ trên điện thoại, rất tiện." |
+| Sự thân thiện của giao diện | 4.9 / 5.0 | "Màn hình có mặt cười dễ thương, tiếng nói dõng dạc như người thật." |
 
-**Kết luận thực nghiệm:** Số liệu chứng minh thiết bị hoạt động hoàn toàn đáp ứng nhu cầu thực tế.
+**Kết luận thực nghiệm:** Số liệu chứng minh thiết bị hoàn toàn đáp ứng được nhu cầu thực tế.
 
-Ở môi trường ồn, hệ thống mất khoảng 1 giây để lọc âm thanh và giảm âm báo chính xác ở mức tối (80%).
+Ở môi trường ồn, hệ thống mất thêm khoảng 1 giây để lọc tạp âm nhưng vẫn đảm bảo độ chính xác ở mức khá tốt (80%).
 
 Chạy lại kiểm tra trong thư mục `server`:
 
