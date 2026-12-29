@@ -38,6 +38,9 @@ def create_app(settings: Settings | None = None, speech=None) -> FastAPI:
     settings = settings or load_settings()
     speech = speech or make_speech(settings)
     db = RouteDatabase.load(settings.routes_file)
+    unknown = set(settings.stop_routes) - {r.number for r in db.routes}
+    if unknown:
+        raise ValueError(f"STOP_ROUTES có tuyến không nằm trong dữ liệu: {', '.join(sorted(unknown))}")
     hints = [p.name for p in db.places.values()]
 
     app = FastAPI(title="VocaBus AI")

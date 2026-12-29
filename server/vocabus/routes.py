@@ -3,14 +3,36 @@
 import json
 import re
 from dataclasses import dataclass
-from difflib import SequenceMatcher
 from pathlib import Path
 
 from .text import normalize, strip_accents
 
 
-_ORIGIN_RE = re.compile(r"\b(?:từ|đang ở|đang đứng ở)(?: (?:phố|đường))?$")
-FUZZY_THRESHOLD = 0.86
+# Tên đứng sau các từ này là nơi xuất phát, không phải điểm đến.
+_ORIGIN_RE = re.compile(
+    r"\b(?:từ|tu|đang ở|dang o|đang đứng|dang dung|đang đứng ở|dang dung o)"
+    r"(?: (?:gần|gan))?(?: (?:phố|pho|đường|duong|ga|khu|bến|ben))?$"
+)
+# "bệnh viện Nguyễn Trãi" không phải là đường Nguyễn Trãi.
+_KIND_RE = re.compile(
+    r"\b(bệnh viện|benh vien|viện|vien|trường|truong|đại học|dai hoc|chợ"
+    r"|công viên|cong vien|sân vận động|san van dong|khu đô thị|khu do thi)$"
+)
+
+
+def _is_other_kind(words_before: list[str], place: "Place") -> bool:
+    """Từ chỉ loại địa điểm đứng ngay trước tên có trái với địa điểm này không."""
+    kind = _KIND_RE.search(" ".join(words_before))
+    return bool(kind) and strip_accents(kind[1]) not in strip_accents(normalize(place.name))
+
+
+def sound_key(word: str) -> str:
+    """Gộp các âm hay bị nghe lẫn: "bác" và "bát", "lương" và "lươn", "giám" và "dám"."""
+    word = strip_accents(word).replace("y", "i")
+    word = re.sub(r"^(?:gi(?=[aeiou])|r)", "d", word)
+    word = re.sub(r"^s", "x", word)
+    word = re.sub(r"ng$", "n", word)
+    return re.sub(r"c$", "t", word)
 
 
 @dataclass(frozen=True)
@@ -63,6 +85,17 @@ class RouteDatabase:
             )
             for p in data["places"]
         }
+        self._exact: dict[str, Place] = {}
+        self._by_sound: dict[str, Place] = {}
+        longest = 0
+        for place in self.places.values():
+            for alias in place.aliases:
+                words = alias.split()
+                longest = max(longest, len(words))
+                self._exact.setdefault("".join(words), place)
+                self._by_sound.setdefault("".join(map(sound_key, words)), place)
+        # Cộng 2 vì máy có thể nghe một tên thành nhiều tiếng hơn, ví dụ "ga mu đa".
+        self._max_words = longest + 2
         self.routes = sorted(
             (
                 Route(r["number"].upper(), r["name"], frozenset(r["places"]))
@@ -83,44 +116,34 @@ class RouteDatabase:
 
     def find_destination(self, text: str) -> Place | None:
         """Nhận câu đã bỏ từ thừa, trả về điểm đến hoặc None."""
-        text = normalize(text)
-        matches = self._exact_matches(text)
-        if not matches:
-            return self._fuzzy_match(text)
-        destinations = [m for m in matches if not _ORIGIN_RE.search(text[: m[0]].rstrip())]
+        words = normalize(text).split()
+        # Lượt 1 so đúng từng chữ. Lượt 2 bỏ dấu và gộp các âm hay bị nghe lẫn.
+        for index, key in ((self._exact, str), (self._by_sound, sound_key)):
+            destinations = [
+                (start, place)
+                for start, place in self._matches(words, index, key)
+                if not _ORIGIN_RE.search(" ".join(words[:start]))
+            ]
+            if destinations:
+                return max(destinations, key=lambda m: m[0])[1]
+        return None
 
-        return max(destinations or matches, key=lambda m: m[0])[2]
-
-    def _exact_matches(self, text: str) -> list[tuple[int, int, Place]]:
+    def _matches(self, words: list[str], index: dict[str, Place], key) -> list[tuple[int, Place]]:
+        """Tìm mọi địa điểm trong câu. Nếu hai tên chồng lên nhau thì giữ tên dài hơn."""
+        keys = [key(w) for w in words]
         found = []
-        for place in self.places.values():
-            for alias in place.aliases:
-                for m in re.finditer(rf"\b{re.escape(alias)}\b", text):
-                    found.append((m.start(), m.end(), place))
+        for start in range(len(keys)):
+            for end in range(start + 1, min(start + self._max_words, len(keys)) + 1):
+                place = index.get("".join(keys[start:end]))
+                if place and not _is_other_kind(words[:start], place):
+                    found.append((start, end, place))
 
         found.sort(key=lambda m: m[0] - m[1])
         kept: list[tuple[int, int, Place]] = []
         for start, end, place in found:
             if all(end <= s or start >= e for s, e, _ in kept):
                 kept.append((start, end, place))
-        return kept
-
-    def _fuzzy_match(self, text: str) -> Place | None:
-        """Chịu được lỗi nhận dạng nhỏ, ví dụ thiếu dấu hoặc sai một chữ cái."""
-        words = strip_accents(text).split()
-        best_score, best_place = 0.0, None
-        for place in self.places.values():
-            for alias in place.aliases:
-                target = strip_accents(alias)
-                size = len(target.split())
-                for i in range(len(words) - size + 1):
-                    window = " ".join(words[i : i + size])
-                    score = SequenceMatcher(None, window, target).ratio()
-                    if score > best_score:
-                        best_score, best_place = score, place
-        return best_place if best_score >= FUZZY_THRESHOLD else None
-
-
+        return [(start, place) for start, _, place in kept]
 
     def plan(self, destination: Place, stop_routes: tuple[str, ...] = ()) -> Trip:
         here = [r for r in self.routes if not stop_routes or r.number in stop_routes]

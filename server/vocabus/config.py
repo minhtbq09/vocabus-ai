@@ -24,21 +24,29 @@ class Settings:
 
 def load_settings() -> Settings:
     load_dotenv(SERVER_DIR / ".env")
-    env = os.environ.get
+
+    def env(name: str, default: str = "") -> str:
+        """Dòng để trống trong .env được coi như chưa đặt."""
+        return os.environ.get(name, "").strip() or default
+
+    try:
+        speaking_rate = float(env("TTS_SPEAKING_RATE", "0.9").replace(",", "."))
+    except ValueError:
+        raise ValueError("TTS_SPEAKING_RATE phải là một số, ví dụ 0.9") from None
 
     settings = Settings(
-        speech_provider=env("SPEECH_PROVIDER", "mock").strip().lower(),
-        mock_transcript=env("MOCK_TRANSCRIPT", ""),
-        google_api_key=env("GOOGLE_API_KEY", "").strip(),
-        google_tts_voice=env("GOOGLE_TTS_VOICE", "vi-VN-Standard-A").strip(),
-        tts_speaking_rate=float(env("TTS_SPEAKING_RATE", "0.9")),
-        device_token=env("DEVICE_TOKEN", "").strip(),
+        speech_provider=env("SPEECH_PROVIDER", "mock").lower(),
+        mock_transcript=env("MOCK_TRANSCRIPT"),
+        google_api_key=env("GOOGLE_API_KEY"),
+        google_tts_voice=env("GOOGLE_TTS_VOICE", "vi-VN-Standard-A"),
+        tts_speaking_rate=speaking_rate,
+        device_token=env("DEVICE_TOKEN"),
 
         routes_file=SERVER_DIR / env("ROUTES_FILE", "data/routes.sample.json"),
         stop_routes=tuple(
-            r.strip().upper() for r in env("STOP_ROUTES", "").split(",") if r.strip()
+            r.strip().upper() for r in env("STOP_ROUTES").split(",") if r.strip()
         ),
-        luggage_reminder=env("LUGGAGE_REMINDER", "1").strip() == "1",
+        luggage_reminder=env("LUGGAGE_REMINDER", "1") == "1",
     )
 
     if settings.speech_provider not in ("mock", "google"):
