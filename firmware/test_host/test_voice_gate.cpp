@@ -47,5 +47,14 @@ int main() {
     assert(feed(gate, 2000, 500) == State::Speaking);
     assert(feed(gate, 100, 1300) == State::Finished);
   }
+  {
+    // Noi on: tieng nen 700 da vuot nguong 500, nhung may van phai biet khi nao noi xong.
+    VoiceGate gate(500, 6000, 1300);
+    assert(feed(gate, 700, 1000) == State::Waiting);
+    assert(feed(gate, 4000, 1500) == State::Speaking);
+    assert(feed(gate, 700, 600) == State::Speaking);
+    assert(feed(gate, 4000, 40) == State::Speaking);  // Tieng dong ngan, khong phai giong noi.
+    assert(feed(gate, 700, 660) == State::Finished);
+  }
   puts("OK");
 }
