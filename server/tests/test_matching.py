@@ -46,6 +46,36 @@ def test_unknown_place(db):
     assert (reply.status, reply.text) == ("not_found", NOT_FOUND)
 
 
+@pytest.mark.parametrize(
+    "question",
+    [
+        "đi bệnh viện Bạch Mai",
+        "đi Thanh Xuân",
+        "đi phố Nguyễn Xí",
+        "đi bệnh viện Thanh Nhàn",
+        "đi bệnh viện Nguyễn Trãi",
+        "đi chợ Minh Khai",
+        "đang ở Giáp Bát muốn đi Sa Pa",
+    ],
+)
+def test_similar_names_do_not_give_a_wrong_bus(db, question):
+    assert answer(question, db).status == "not_found"
+
+
+@pytest.mark.parametrize(
+    "question, destination",
+    [
+        ("đi bến xe giáp bác", "Bến xe Giáp Bát"),
+        ("đi lê văn lươn", "đường Lê Văn Lương"),
+        ("đi hoàng minh dám", "đường Hoàng Minh Giám"),
+        ("đi khu đô thị ga mu đa", "Khu đô thị Gamuda"),
+        ("tu giap bat den my dinh", "Bến xe Mỹ Đình"),
+    ],
+)
+def test_misheard_names_are_still_found(db, question, destination):
+    assert answer(question, db).destination == destination
+
+
 @pytest.mark.parametrize("transcript", ["", "   ", "à ờ cháu ơi"])
 def test_nothing_understood(db, transcript):
     assert answer(transcript, db).status == "not_understood"

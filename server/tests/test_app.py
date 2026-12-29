@@ -1,4 +1,5 @@
 import base64
+import dataclasses
 import json
 
 import httpx
@@ -6,7 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from vocabus.app import MAX_AUDIO_BYTES, create_app
-from vocabus.config import SERVER_DIR, Settings
+from vocabus.config import SERVER_DIR, Settings, load_settings
 from vocabus.speech import GoogleSpeech, MockSpeech, pcm_to_wav, wav_to_pcm
 
 SETTINGS = Settings(
@@ -56,6 +57,22 @@ def test_empty_transcript_asks_to_repeat():
 )
 def test_bad_requests(headers, body, code):
     assert make_client().post("/ask", content=body, headers=headers).status_code == code
+
+
+def test_blank_lines_in_env_use_defaults(monkeypatch):
+    for name in ("SPEECH_PROVIDER", "ROUTES_FILE", "LUGGAGE_REMINDER"):
+        monkeypatch.setenv(name, "")
+    monkeypatch.setenv("TTS_SPEAKING_RATE", "0,8")
+    settings = load_settings()
+    assert settings.speech_provider == "mock"
+    assert settings.routes_file.is_file()
+    assert settings.luggage_reminder
+    assert settings.tts_speaking_rate == 0.8
+
+
+def test_unknown_stop_route_is_reported():
+    with pytest.raises(ValueError, match="999"):
+        create_app(dataclasses.replace(SETTINGS, stop_routes=("29", "999")), MockSpeech(""))
 
 
 def google_client(handler):
