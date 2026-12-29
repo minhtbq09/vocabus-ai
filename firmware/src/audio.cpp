@@ -124,7 +124,7 @@ size_t recordQuestion() {
 
   const bool heard =
       ok && (state == VoiceGate::State::Speaking || state == VoiceGate::State::Finished);
-  Serial.printf("[MIC] on nen=%.0f, nguong=%.0f, thu duoc %u ms\n", background, NOISE_GATE_RMS,
+  Serial.printf("[MIC] on nen=%.0f, nguong=%.0f, thu duoc %u ms\n", background, gate.threshold(),
                 heard ? static_cast<unsigned>(length / (SAMPLE_RATE / 1000)) : 0);
   return heard ? length : 0;
 }

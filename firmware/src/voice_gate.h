@@ -40,30 +40,41 @@ class VoiceGate {
   enum class State { Waiting, Speaking, Finished, NoSpeech };
 
   VoiceGate(float threshold, uint32_t waitMs, uint32_t endSilenceMs)
-      : threshold_(threshold), waitMs_(waitMs), endSilenceMs_(endSilenceMs) {}
+      : minThreshold_(threshold), waitMs_(waitMs), endSilenceMs_(endSilenceMs) {}
+
+  // Nguong tu tang theo tieng on nen, de may van biet khi nao nguoi dung noi xong o noi on.
+  float threshold() const {
+    const float adaptive = floor_ * 2.5f;
+    const float highest = minThreshold_ * 8;
+    if (adaptive < minThreshold_) return minThreshold_;
+    return adaptive > highest ? highest : adaptive;
+  }
 
   State update(float rms, uint32_t frameMs) {
-    const bool loud = rms > threshold_;
+    // Muc on nen: giam ngay khi yen hon, chi tang rat cham khi on hon.
+    floor_ = (floor_ < 0 || rms < floor_) ? rms : floor_ * 1.002f;
+    const bool loud = rms > threshold();
+    loudMs_ = loud ? loudMs_ + frameMs : 0;
+    const bool voice = loudMs_ >= 60;  // Tieng dong ngan hon 60 ms khong tinh la giong noi.
     if (state_ == State::Waiting) {
       elapsedMs_ += frameMs;
-      loudMs_ = loud ? loudMs_ + frameMs : 0;
-      
-      if (loudMs_ >= 60) {
+      if (voice) {
         state_ = State::Speaking;
       } else if (elapsedMs_ >= waitMs_) {
         state_ = State::NoSpeech;
       }
     } else if (state_ == State::Speaking) {
-      quietMs_ = loud ? 0 : quietMs_ + frameMs;
+      quietMs_ = voice ? 0 : quietMs_ + frameMs;
       if (quietMs_ >= endSilenceMs_) state_ = State::Finished;
     }
     return state_;
   }
 
  private:
-  const float threshold_;
+  const float minThreshold_;
   const uint32_t waitMs_;
   const uint32_t endSilenceMs_;
+  float floor_ = -1;
   State state_ = State::Waiting;
   uint32_t elapsedMs_ = 0;
   uint32_t loudMs_ = 0;

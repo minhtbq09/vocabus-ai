@@ -22,7 +22,9 @@ NetworkClient plainClient;
 NetworkClientSecure secureClient;
 
 void openUrl(HTTPClient& http, const char* path, uint32_t timeoutMs) {
-  const String url = String(SERVER_URL) + path;
+  String url = SERVER_URL;
+  while (url.endsWith("/")) url.remove(url.length() - 1);
+  url += path;
   http.setConnectTimeout(HEALTH_TIMEOUT_MS);
   http.setTimeout(timeoutMs);
   
